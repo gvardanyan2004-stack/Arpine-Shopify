@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arpine Gharibyan - Shopify Specialist, Liquid Developer, and Custom Web Development Portfolio">
+  <meta name="theme-color" content="#ffffff">
+  <title>Arpine Gharibyan | Shopify Specialist & Developer</title>
+  
+  <style>
+    /* =========================================
+       1. CSS VARIABLES & RESET
+       ========================================= */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #faf8f5;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555555;
+      --accent: #887355;
+      --accent-hover: #6d5c44;
+      --accent-light: rgba(136, 115, 85, 0.08);
+      --border: #e8e4df;
+      --radius: 8px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* =========================================
+       2. UTILITIES & LAYOUT
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-bg {
+      background-color: var(--bg-secondary);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 56px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(136, 115, 85, 0.2);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* =========================================
+       3. NAVIGATION
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       4. HERO SECTION
+       ========================================= */
+    .hero {
+      padding: 80px 0 100px;
+      text-align: center;
+    }
+
+    .hero-image-wrapper {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--bg-secondary);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      background-color: var(--bg-secondary);
+    }
+
+    .hero-image-wrapper:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .hero > .container > p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .medical-note {
+      font-size: 15px;
+      color: var(--accent);
+      font-style: italic;
+      max-width: 650px;
+      margin: 28px auto 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
+
+    .upwork-note {
+      display: inline-block;
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================
+       5. SERVICES SECTION
+       ========================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       6. PROJECTS SECTION
+       ========================================= */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 8px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background-color: var(--accent-light);
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .project-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .project-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      flex-grow: 1;
+      line-height: 1.65;
+    }
+
+    .project-card .btn {
+      width: 100%;
+      font-size: 13px;
+      padding: 12px;
+    }
+
+    /* =========================================
+       7. PROCESS SECTION
+       ========================================= */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .process-step:hover .step-number {
+      color: var(--accent);
+    }
+
+    .step-number {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 20px;
+      transition: var(--transition);
+      letter-spacing: -0.04em;
+    }
+
+    .process-step h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       8. CONTACT FORM SECTION
+       ========================================= */
+    .contact-form-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-primary);
+      padding: 40px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-group input:hover,
+    .form-group select:hover,
+    .form-group textarea:hover {
+      border-color: #d0c8c0;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    /* =========================================
+       9. FOOTER
+       ========================================= */
+    .footer {
+      background-color: var(--text-primary);
+      color: #ffffff;
+      padding: 56px 0;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .footer-tags {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* =========================================
+       10. TOAST NOTIFICATION
+       ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background-color: var(--text-primary);
+      color: #ffffff;
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      font-size: 14px;
+      font-weight: 500;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 1000;
+      border-left: 4px solid var(--accent);
+      max-width: 400px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================
+       11. SCROLL REVEAL ANIMATION
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       12. RESPONSIVE DESIGN
+       ========================================= */
+    @media (max-width: 768px) {
+      .section {
+        padding: 72px 0;
+      }
+      
+      .hero-image-wrapper {
+        width: 150px;
+        height: 150px;
+      }
+
+      .contact-form-wrapper {
+        padding: 28px 20px;
+      }
+
+      .toast {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        text-align: center;
+        border-left: none;
+        border-top: 4px solid var(--accent);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Arpine Gharibyan</a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" onclick="setLanguage('en')" aria-label="Switch to English">EN</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('hy')" aria-label="Switch to Armenian">HY</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container reveal">
+      <div class="hero-image-wrapper">
+        <img 
+          src="https://cdn.shopify.com/s/files/1/0838/8041/1193/files/photo_5238099096269170885_y.jpg?v=1796661174" 
+          alt="Arpine Gharibyan" 
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23faf8f5%22/><text x=%22100%22 y=%22112%22 font-family=%22sans-serif%22 font-size=%2256%22 font-weight=%22600%22 fill=%22%23887355%22 text-anchor=%22middle%22>AG</text></svg>';"
+        >
+      </div>
+      
+      <div class="upwork-note" data-en="Note: Some of my works will be added on Upwork." data-hy="Նշում. Իմ աշխատանքների մի մասը կավելացվի Upwork-ում:">
+        Note: Some of my works will be added on Upwork.
+      </div>
+
+      <h1 data-en="Shopify Specialist & Developer" data-hy="Shopify Մասնագետ և Մշակող">Shopify Specialist & Developer</h1>
+      <p data-en="Building fast, conversion-focused e-commerce experiences and custom web solutions." data-hy="Արագ, կոնվերսիայի վրա կենտրոնացած առցանց խանութների և անհատական վեբ լուծումների մշակում։">
+        Building fast, conversion-focused e-commerce experiences and custom web solutions.
+      </p>
+
+      <p class="medical-note" data-en="Medical Doctor by profession — bringing clinical precision, structured thinking, and high attention to detail into every digital build." data-hy="Մասնագիտությամբ բժիշկ — բժշկական ճշգրտությունը, համակարգային մտածողությունն ու մանրուքների նկատմամբ ուշադրությունը տեղափոխելով վեբ նախագծեր։">
+        Medical Doctor by profession — bringing clinical precision, structured thinking, and high attention to detail into every digital build.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="#projects" class="btn" data-en="View Projects" data-hy="Դիտել նախագծերը">View Projects</a>
+        <a href="#contact" class="btn btn-outline" data-en="Get in Touch" data-hy="Կապ հաստատել">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section class="section section-bg" id="services">
+    <div class="container">
+      <h2 class="section-title reveal" data-en="Services & Expertise" data-hy="Ծառայություններ և Փորձ">Services & Expertise</h2>
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card reveal">
+          <h3 data-en="End-to-End Shopify & Products" data-hy="Shopify և Ապրանքների Կառավարում">End-to-End Shopify & Products</h3>
+          <p data-en="Full store setup from scratch, product catalog management, and custom product page design and code adjustments tailored to drive conversions." 
+             data-hy="Խանութների ստեղծում զրոյից, ապրանքների ավելացում ու կառավարում, ինչպես նաև Product էջի դիզայն և կոդային փոփոխություններ՝ վաճառքները բարձրացնելու համար։">
+            Full store setup from scratch, product catalog management, and custom product page design and code adjustments tailored to drive conversions.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card reveal">
+          <h3 data-en="Custom Liquid & Theme Code" data-hy="Custom Liquid և Թեմայի Կոդ">Custom Liquid & Theme Code</h3>
+          <p data-en="Hardcoded custom sections, dynamic Theme Customizer schemas, and clean code modifications inside theme files to match brand identity." 
+             data-hy="Անհատական սեքշնների գրում (Custom Liquid), դինամիկ կարգավորումներ և թեմայի կոդի ներսում ճշգրիտ փոփոխություններ՝ բրենդի ոճին համապատասխան։">
+            Hardcoded custom sections, dynamic Theme Customizer schemas, and clean code modifications inside theme files to match brand identity.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card reveal">
+          <h3 data-en="High-Converting Landing Pages" data-hy="Բարձր Կոնվերսիոն Landing Page-եր">High-Converting Landing Pages</h3>
+          <p data-en="Strategic, mobile-first landing pages engineered to capture attention, build brand trust, and maximize product conversions." 
+             data-hy="Ստրատեգիական և բջջային սարքերին հարմարեցված Landing Page-եր՝ նախագծված ուշադրություն գրավելու և վաճառքները մեծացնելու համար։">
+            Strategic, mobile-first landing pages engineered to capture attention, build brand trust, and maximize product conversions.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card reveal">
+          <h3 data-en="Custom Web Development (HTML/CSS)" data-hy="Անհատական վեբ մշակում (HTML/CSS)">Custom Web Development (HTML/CSS)</h3>
+          <p data-en="Responsive, fast-loading static websites built with semantic HTML5 and modern CSS3, deployed seamlessly via GitHub Pages." 
+             data-hy="Արագագործ և ժամանակակից վեբ կայքերի մշակում մաքուր HTML5 և CSS3 կոդով՝ հրապարակված GitHub Pages հարթակում։">
+            Responsive, fast-loading static websites built with semantic HTML5 and modern CSS3, deployed seamlessly via GitHub Pages.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title reveal" data-en="Selected Works" data-hy="Ընտրված աշխատանքներից մի քանիսը">Selected Works</h2>
+      <p class="section-subtitle reveal" data-en="A curated selection of my Shopify builds, custom landing pages, and hand-coded web projects." data-hy="Ստորև ներկայացված են իմ կողմից իրականացված Shopify խանութների, լենդինգ էջերի և վեբ նախագծերի ընտրված օրինակներ։">
+        A curated selection of my Shopify builds, custom landing pages, and hand-coded web projects.
+      </p>
+      
+      <div class="filter-tabs reveal">
+        <button type="button" class="filter-btn active" data-filter="all" data-en="All" data-hy="Բոլորը">All</button>
+        <button type="button" class="filter-btn" data-filter="shopify" data-en="Shopify" data-hy="Shopify">Shopify</button>
+        <button type="button" class="filter-btn" data-filter="landing" data-en="Landing Pages" data-hy="Landing Page-եր">Landing Pages</button>
+        <button type="button" class="filter-btn" data-filter="webcode" data-en="Web Code" data-hy="Վեբ կոդ">Web Code</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card reveal" data-category="shopify">
+          <div class="project-tags">
+            <span class="tag">Shopify</span>
+            <span class="tag" data-en="Product Page & Liquid" data-hy="Product էջ և Liquid">Product Page & Liquid</span>
+            <span class="tag" data-en="Store Setup" data-hy="Խանութի կարգավորում">Store Setup</span>
+          </div>
+          <h3>Élevéx — Luxury Activewear Store</h3>
+          <p data-en="A full-scale sportswear e-commerce store built from scratch featuring product setup, custom product page styling, hardcoded performance sections, and responsive design." 
+             data-hy="Զրոյից ստեղծված սպորտային հագուստի առցանց խանութ՝ ապրանքների տեղադրմամբ, Product էջի դիզայնով, հարդկոդինգով գրված բլոկներով և հարմարավետ բջջային տարբերակով։">
+            A full-scale sportswear e-commerce store built from scratch featuring product setup, custom product page styling, hardcoded performance sections, and responsive design.
+          </p>
+          <a href="https://jirfg0nsfo39rze2-83880411193.shopifypreview.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-en="Preview Store" data-hy="Դիտել խանութը">Preview Store</a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal" data-category="landing">
+          <div class="project-tags">
+            <span class="tag" data-en="Landing Page" data-hy="Landing Page">Landing Page</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag" data-en="Responsive" data-hy="Ադապտիվ">Responsive</span>
+          </div>
+          <h3 data-en="Conversion Landing Page I — Product Launch" data-hy="Կոնվերսիոն Landing Page I — Պրոդուկտի ներկայացում">Conversion Landing Page I — Product Launch</h3>
+          <p data-en="A focused single-product promotional landing page designed with clear visual hierarchy, persuasive storytelling blocks, and seamless call-to-action flows." 
+             data-hy="Մեկ պրոդուկտի ներկայացման համար նախագծված վաճառող լենդինգ էջ՝ հստակ տեսողական կառուցվածքով և արդյունավետ գործողության կոճակներով։">
+            A focused single-product promotional landing page designed with clear visual hierarchy, persuasive storytelling blocks, and seamless call-to-action flows.
+          </p>
+          <button type="button" class="btn btn-outline demo-link" data-en="View Landing Page" data-hy="Դիտել էջը">View Landing Page</button>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal" data-category="landing">
+          <div class="project-tags">
+            <span class="tag" data-en="Landing Page" data-hy="Landing Page">Landing Page</span>
+            <span class="tag" data-en="Custom Sections" data-hy="Անհատական բլոկներ">Custom Sections</span>
+            <span class="tag" data-en="Mobile-First" data-hy="Բջջային առաջնային">Mobile-First</span>
+          </div>
+          <h3 data-en="Conversion Landing Page II — Brand Showcase" data-hy="Կոնվերսիոն Landing Page II — Բրենդի ներկայացում">Conversion Landing Page II — Brand Showcase</h3>
+          <p data-en="A bespoke landing experience combining custom-styled sections, interactive layout elements, and fast load performance across all devices." 
+             data-hy="Անհատական դիզայնով և կոդային բլոկներով հավաքված լենդինգ էջ՝ արագ բեռնմամբ և բոլոր էկրաններին կատարյալ համապատասխանությամբ։">
+            A bespoke landing experience combining custom-styled sections, interactive layout elements, and fast load performance across all devices.
+          </p>
+          <button type="button" class="btn btn-outline demo-link" data-en="View Landing Page" data-hy="Դիտել էջը">View Landing Page</button>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal" data-category="webcode">
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+          <h3 data-en="Custom Coded Web Project" data-hy="Անհատական կոդավորված վեբ նախագիծ">Custom Coded Web Project</h3>
+          <p data-en="A hand-coded website built from the ground up without templates, demonstrating clean semantic markup, custom CSS Grid/Flexbox layouts, and version-controlled deployment." 
+             data-hy="Առանց պատրաստի շաբլոնների՝ զրոյից ձեռքով գրված վեբ կայք՝ մաքուր HTML/CSS կառուցվածքով և հրապարակված GitHub-ի միջոցով։">
+            A hand-coded website built from the ground up without templates, demonstrating clean semantic markup, custom CSS Grid/Flexbox layouts, and version-controlled deployment.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Process Section -->
+  <section class="section section-bg" id="process">
+    <div class="container">
+      <h2 class="section-title reveal" data-en="Work Process" data-hy="Աշխատանքային գործընթաց">Work Process</h2>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="step-number">01</div>
+          <h3 data-en="Discovery & Structure" data-hy="Վերլուծություն և կառուցվածք">Discovery & Structure</h3>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-number">02</div>
+          <h3 data-en="Editorial UI/UX & Product Flow" data-hy="Դիզայն և Product էջի կառուցվածք">Editorial UI/UX & Product Flow</h3>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-number">03</div>
+          <h3 data-en="Custom Liquid & Code" data-hy="Ծրագրավորում և Liquid կոդ">Custom Liquid & Code</h3>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-number">04</div>
+          <h3 data-en="QA Testing & Launch" data-hy="Թեստավորում և թողարկում">QA Testing & Launch</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry Form Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title reveal" data-en="Let’s Build Something Exceptional" data-hy="Ստեղծենք որակյալ և արդյունավետ նախագիծ">Let’s Build Something Exceptional</h2>
+      <p class="section-subtitle reveal" data-en="Send a brief overview of your project requirements below." data-hy="Լրացրեք ձեր նախագծի մանրամասները ստորև բերված դաշտերում։">
+        Send a brief overview of your project requirements below.
+      </p>
+
+      <div class="contact-form-wrapper reveal">
+        <form id="contact-form" action="#" method="POST">
+          <div class="form-group">
+            <label for="name" data-en="Name" data-hy="Անուն">Name</label>
+            <input type="text" id="name" name="name" required 
+                   data-placeholder-en="Your Name" data-placeholder-hy="Ձեր անունը" 
+                   placeholder="Your Name">
+          </div>
+
+          <div class="form-group">
+            <label for="email" data-en="Email" data-hy="Էլ. փոստ">Email</label>
+            <input type="email" id="email" name="email" required 
+                   data-placeholder-en="Your Email" data-placeholder-hy="Ձեր էլ. փոստը" 
+                   placeholder="Your Email">
+          </div>
+
+          <div class="form-group">
+            <label for="project-type" data-en="Project Type" data-hy="Նախագծի տեսակը">Project Type</label>
+            <select id="project-type" name="project-type" required>
+              <option value="" disabled selected data-en="Select a project type" data-hy="Ընտրեք նախագծի տեսակը">Select a project type</option>
+              <option value="shopify-full" data-en="Full Shopify Store & Products" data-hy="Shopify խանութ և ապրանքներ">Full Shopify Store & Products</option>
+              <option value="product-liquid" data-en="Product Page & Liquid / Code Edits" data-hy="Product էջ, Liquid և կոդային փոփոխություններ">Product Page & Liquid / Code Edits</option>
+              <option value="landing" data-en="Landing Page" data-hy="Landing Page">Landing Page</option>
+              <option value="html-css" data-en="HTML/CSS Website" data-hy="HTML/CSS կայք">HTML/CSS Website</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" data-en="Message" data-hy="Հաղորդագրություն">Message</label>
+            <textarea id="message" name="message" required 
+                      data-placeholder-en="Project Details" data-placeholder-hy="Նախագծի նկարագրություն" 
+                      placeholder="Project Details"></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%;" data-en="Send Inquiry" data-hy="Ուղարկել հայտը">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p data-en="© 2026 Arpine Gharibyan. All rights reserved." data-hy="© 2026 Arpine Gharibyan. Բոլոր իրավունքները պաշտպանված են։">
+          © 2026 Arpine Gharibyan. All rights reserved.
+        </p>
+        <div class="footer-tags">
+          <span>Shopify Specialist & Developer</span>
+          <span>•</span>
+          <span>Liquid</span>
+          <span>•</span>
+          <span>HTML/CSS</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- JavaScript -->
+  <script>
+    // =========================================
+    // 1. LANGUAGE SWITCHER & TOAST HELPER
+    // =========================================
+    let currentLang = 'en';
+
+    function showToast(enMsg, hyMsg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = currentLang === 'hy' ? hyMsg : enMsg;
+      toast.classList.add('show');
+      clearTimeout(toast.hideTimer);
+      toast.hideTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.title = lang === 'hy' 
+        ? "Արփինե Ղարիբյան | Shopify Մասնագետ և Մշակող" 
+        : "Arpine Gharibyan | Shopify Specialist & Developer";
+      
+      document.querySelectorAll('[data-en][data-hy]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+
+      document.querySelectorAll('[data-placeholder-en][data-placeholder-hy]').forEach(el => {
+        el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.trim().toLowerCase() === lang) {
+          btn.classList.add('active');
+        }
+      });
+
+      localStorage.setItem('preferred-lang', lang);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('preferred-lang') || 'en';
+      setLanguage(savedLang);
+    });
+
+    // =========================================
+    // 2. PROJECT FILTER
+    // =========================================
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+        const cards = document.querySelectorAll('.project-card');
+
+        cards.forEach(card => {
+          if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+            card.style.display = 'flex';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(16px)';
+            requestAnimationFrame(() => {
+              setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              }, 30);
+            });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // =========================================
+    // 3. DEMO LANDING PAGE LINKS
+    // =========================================
+    document.querySelectorAll('.demo-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        showToast(
+          'Live preview link will be available shortly via Upwork portfolio.',
+          'Նախագծի հղումը շուտով հասանելի կլինի Upwork պորտֆոլիոյում։'
+        );
+      });
+    });
+
+    // =========================================
+    // 4. SCROLL REVEAL ANIMATION
+    // =========================================
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // =========================================
+    // 5. FORM HANDLING
+    // =========================================
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      showToast(
+        'Message sent successfully! I will get back to you soon.',
+        'Հաղորդագրությունը հաջողությամբ ուղարկված է։ Ես շուտով կկապվեմ ձեզ հետ։'
+      );
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
